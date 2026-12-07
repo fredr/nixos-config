@@ -43,7 +43,10 @@ in
             {
               criteria = "ASUSTek COMPUTER INC VG34VQL3A S2LMDW006571";
               position = "0,0";
-              mode = "3440x1440@59.973Hz";
+              # No refresh rate, so kanshi picks the highest available: 165 Hz
+              # over DisplayPort through the dock, 100 Hz over HDMI. A fixed
+              # rate would fail the whole profile on the connection lacking it.
+              mode = "3440x1440";
               status = "enable";
             }
           ];

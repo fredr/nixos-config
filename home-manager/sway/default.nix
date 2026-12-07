@@ -407,7 +407,9 @@ in
           }
           {
             workspace = "10";
-            output = "HDMI-A-1";
+            # By identifier, as the connector name differs between HDMI and the
+            # dock's DisplayPort
+            output = "ASUSTek COMPUTER INC VG34VQL3A S2LMDW006571";
           }
         ];
 
