@@ -114,6 +114,10 @@
 
   services.fwupd.enable = true;
 
+  # Thunderbolt security level is "user", so docks need approving before their
+  # PCIe-attached USB, ethernet and audio come up
+  services.hardware.bolt.enable = true;
+
   # SSD TRIM - runs weekly for SSD health/performance
   services.fstrim.enable = true;
 
