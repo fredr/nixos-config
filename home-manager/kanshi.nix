@@ -41,7 +41,8 @@ in
               status = "enable";
             }
             {
-              criteria = "ASUSTek COMPUTER INC VG34VQL3A S2LMDW006571";
+              # Any serial, there is one of these at more than one desk
+              criteria = "ASUSTek COMPUTER INC VG34VQL3A *";
               position = "0,0";
               # No refresh rate, so kanshi picks the highest available: 165 Hz
               # over DisplayPort through the dock, 100 Hz over HDMI. A fixed

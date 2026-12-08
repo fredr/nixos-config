@@ -408,8 +408,11 @@ in
           {
             workspace = "10";
             # By identifier, as the connector name differs between HDMI and the
-            # dock's DisplayPort
-            output = "ASUSTek COMPUTER INC VG34VQL3A S2LMDW006571";
+            # dock's DisplayPort. Sway takes the first one that is connected.
+            output = [
+              "ASUSTek COMPUTER INC VG34VQL3A S2LMDW006571"
+              "ASUSTek COMPUTER INC VG34VQL3A S4LMDW012498"
+            ];
           }
         ];
 
