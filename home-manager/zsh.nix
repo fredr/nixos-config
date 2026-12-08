@@ -1,4 +1,4 @@
-{ config, pkgs, ... }: {
+{ config, pkgs, lib, ... }: {
   home.sessionPath = [
     "$HOME/go/bin"
     "$HOME/.cargo/bin"
@@ -47,7 +47,21 @@
       encore-zed-rules-go = "curl https://raw.githubusercontent.com/encoredev/encore/refs/heads/main/go_llm_instructions.txt -o .rules";
     };
 
-    initContent = builtins.readFile ./zshrc.zsh;
+    initContent = lib.mkMerge [
+      # herdr-core starts every pane's shell inside its holder unit, so all
+      # sessions share one cgroup. systemd-oomd kills whole cgroups, so one
+      # runaway build or test took down every agent with it. Moving each pane
+      # into its own scope makes oomd kill just that pane. --scope keeps the
+      # PID, so the holder still owns the process. Runs before oh-my-zsh so the
+      # first shell doesn't load it only to be replaced.
+      (lib.mkBefore ''
+        if [[ -n $HC_TERMINAL_ID && $(</proc/$$/cgroup) == */hc-hold-*.service ]]; then
+          exec systemd-run --user --scope --quiet --collect \
+            --unit="herdr-pane-$HC_TERMINAL_ID-$$" -- zsh
+        fi
+      '')
+      (builtins.readFile ./zshrc.zsh)
+    ];
 
     history.size = 10000;
     history.path = "${config.xdg.dataHome}/zsh/history";
