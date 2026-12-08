@@ -118,6 +118,11 @@
   # PCIe-attached USB, ethernet and audio come up
   services.hardware.bolt.enable = true;
 
+  # The dock's DisplayPort tunnel is torn down for good if the monitor doesn't
+  # answer within the 12 s default, which a monitor waking from standby at boot
+  # can miss, leaving it black until the dock is replugged. -1 waits forever.
+  boot.kernelParams = [ "thunderbolt.dprx_timeout=-1" ];
+
   # SSD TRIM - runs weekly for SSD health/performance
   services.fstrim.enable = true;
 
