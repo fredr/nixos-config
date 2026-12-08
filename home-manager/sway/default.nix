@@ -440,6 +440,15 @@ in
           eDP-1 = {
             scale = "1";
           };
+          # Through the dock anything above 120 Hz can go black although the
+          # monitor offers up to 165 Hz, and sometimes it offers only up to
+          # 75 Hz. Sway picks the closest rate available (100 Hz over HDMI).
+          "ASUSTek COMPUTER INC VG34VQL3A S2LMDW006571" = {
+            mode = "3440x1440@120Hz";
+          };
+          "ASUSTek COMPUTER INC VG34VQL3A S4LMDW012498" = {
+            mode = "3440x1440@120Hz";
+          };
         };
       };
 

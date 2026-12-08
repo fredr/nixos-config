@@ -44,10 +44,9 @@ in
               # Any serial, there is one of these at more than one desk
               criteria = "ASUSTek COMPUTER INC VG34VQL3A *";
               position = "0,0";
-              # No refresh rate, so kanshi picks the highest available: 165 Hz
-              # over DisplayPort through the dock, 100 Hz over HDMI. A fixed
-              # rate would fail the whole profile on the connection lacking it.
-              mode = "3440x1440";
+              # No mode: sway sets it, see the output config in sway/default.nix.
+              # A rate the monitor isn't offering would fail the whole profile
+              # here, and what it offers through the dock varies.
               status = "enable";
             }
           ];
