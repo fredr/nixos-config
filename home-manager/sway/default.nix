@@ -446,8 +446,12 @@ in
           "ASUSTek COMPUTER INC VG34VQL3A S2LMDW006571" = {
             mode = "3440x1440@120Hz";
           };
+          # The dock's Synaptics MST hub can't take this monitor's stock 100 Hz
+          # and up timings uncompressed (hblank under 300 ns), so i915 forces
+          # DSC, which this one (firmware MCM102) shows as black. Same 120 Hz
+          # with hblank widened from 160 to 208 px stays above the threshold.
           "ASUSTek COMPUTER INC VG34VQL3A S4LMDW012498" = {
-            mode = "3440x1440@120Hz";
+            modeline = "667.584 3440 3488 3520 3648 1440 1443 1453 1525 -hsync +vsync";
           };
         };
       };
