@@ -42,6 +42,7 @@
     cue
     llm
     killall
+    unstable.antigravity-cli
     mypkgs.claude-code
     inputs.delta.packages.${pkgs.stdenv.hostPlatform.system}.delta
     nitch
@@ -174,6 +175,33 @@
       merged="$(echo "$existing" | ${pkgs.jq}/bin/jq -S --slurpfile m ${managed} '
         . as $e | ($e * $m[0])
         | .permissions.allow = (($e.permissions.allow // []) + $m[0].permissions.allow | unique)
+      ')"
+      if [ -z "''${DRY_RUN:-}" ]; then
+        echo "$merged" > "$settings"
+      fi
+    '';
+
+  # agy's terminal sandbox only mounts FHS paths, so on NixOS it can't even
+  # re-exec itself (its ELF interpreter lives in the store). read_file grants
+  # are bind-mounted read-only into the sandbox. agy writes settings.json at
+  # runtime too, so merge rather than symlink.
+  # https://github.com/google-antigravity/antigravity-cli/issues/1753
+  home.activation.antigravitySettings =
+    let
+      allow = builtins.toJSON [
+        "read_file(/nix/store)"
+        "read_file(/run/current-system)"
+      ];
+    in
+    config.lib.dag.entryAfter [ "linkGeneration" ] ''
+      settings="$HOME/.gemini/antigravity-cli/settings.json"
+      run mkdir -p "$(dirname "$settings")"
+      existing='{}'
+      if [ -e "$settings" ]; then
+        existing="$(cat "$settings")"
+      fi
+      merged="$(echo "$existing" | ${pkgs.jq}/bin/jq --argjson a '${allow}' '
+        .permissions.allow = ((.permissions.allow // []) + $a | unique)
       ')"
       if [ -z "''${DRY_RUN:-}" ]; then
         echo "$merged" > "$settings"

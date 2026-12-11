@@ -158,6 +158,15 @@
         };
       };
 
+      # Signs in with the credentials cached by an interactive `agy` session.
+      agent_servers = {
+        Antigravity = {
+          type = "custom";
+          command = "${pkgs.unstable.antigravity-cli}/bin/agy";
+          args = [ "acp" ];
+        };
+      };
+
       edit_predictions = {
         mode = "subtle";
       };
