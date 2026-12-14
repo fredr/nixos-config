@@ -7,6 +7,12 @@
 let
   slimnotes = inputs.slimnotes.packages.${pkgs.stdenv.hostPlatform.system}.default;
   spacepilot = inputs.spacepilot.packages.${pkgs.stdenv.hostPlatform.system}.default;
+  # One at each desk. Sway matches outputs by exact identifier only, no
+  # wildcards like kanshi has.
+  asusMonitors = [
+    "ASUSTek COMPUTER INC VG34VQL3A S2LMDW006571"
+    "ASUSTek COMPUTER INC VG34VQL3A S4LMDW012498"
+  ];
 in
 {
   # Protect sway-related services from systemd-oomd
@@ -409,10 +415,7 @@ in
             workspace = "10";
             # By identifier, as the connector name differs between HDMI and the
             # dock's DisplayPort. Sway takes the first one that is connected.
-            output = [
-              "ASUSTek COMPUTER INC VG34VQL3A S2LMDW006571"
-              "ASUSTek COMPUTER INC VG34VQL3A S4LMDW012498"
-            ];
+            output = asusMonitors;
           }
         ];
 
@@ -440,20 +443,15 @@ in
           eDP-1 = {
             scale = "1";
           };
-          # Through the dock anything above 120 Hz can go black although the
-          # monitor offers up to 165 Hz, and sometimes it offers only up to
-          # 75 Hz. Sway picks the closest rate available (100 Hz over HDMI).
-          "ASUSTek COMPUTER INC VG34VQL3A S2LMDW006571" = {
-            mode = "3440x1440@120Hz";
-          };
-          # The dock's Synaptics MST hub can't take this monitor's stock 100 Hz
-          # and up timings uncompressed (hblank under 300 ns), so i915 forces
-          # DSC, which this one (firmware MCM102) shows as black. Same 120 Hz
-          # with hblank widened from 160 to 208 px stays above the threshold.
-          "ASUSTek COMPUTER INC VG34VQL3A S4LMDW012498" = {
-            modeline = "667.584 3440 3488 3520 3648 1440 1443 1453 1525 -hsync +vsync";
-          };
-        };
+        }
+        # Through the dock the monitor sometimes offers only up to 75 Hz.
+        # Sway picks the closest rate available (100 Hz over HDMI).
+        # Through the ThinkPad TB3 Dock Gen 2 i915 drives 100 Hz and up with
+        # DSC, which shows black unless the dock's VMM5322 MST hub firmware
+        # is 5.07.001 or newer.
+        // lib.genAttrs asusMonitors (_: {
+          mode = "3440x1440@120Hz";
+        });
       };
 
       extraConfig = ''
