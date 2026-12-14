@@ -262,6 +262,8 @@
 
   programs.zathura.enable = true;
 
+  programs.tmux.enable = true;
+
   fonts.fontconfig.enable = true;
 
   gtk = {
